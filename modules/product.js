@@ -14,20 +14,23 @@ export async function  AddProduct(rl)
     const quantity=Number(await rl.question("Enter quantity: "));
 
     let newData={
-        id:100+products.length,
+        id:Math.max(100, ...products.map(product => product.id)) + 1,
         name:name,
         category:category,
         price:price,
         quantity:quantity
     };
     products=[...products,newData]
-    fs.writeFile(filePath,JSON.stringify(products, null, 2))
+    await fs.writeFile(filePath,JSON.stringify(products, null, 2))
+    console.log("Product added successfully!");
 }
 
 export function Display()
 {
+    console.log("ID".padEnd(20) ,"Product".padEnd(30) ,"Price".padEnd(20) ,"Stock\n");
     products.forEach((item)=>
     {
-        console.log(item);
+        
+        console.log(item.id.toString().padEnd(20) ,item.name.padEnd(30) ,item.price.toString().padEnd(20) ,item.quantity);
     })
 }

@@ -17,7 +17,7 @@ export  async function handleInventory() {
         }, 0)
         const low=products.filter((product)=>
         {
-            return product.quantity <5
+            return product.quantity <=5
         }).length
         return {len, stock, value, low}
 
