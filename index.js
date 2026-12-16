@@ -1,6 +1,6 @@
 import { handleInventory } from "./modules/inventory.js";
 import readline from "node:readline/promises";
-import { AddProduct, Display, LowStock } from "./modules/product.js";
+import { AddProduct, Display, inventoryValue, LowStock, sortProduct } from "./modules/product.js";
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -68,11 +68,11 @@ while (true) {
             break;
 
         case "9":
-            console.log("Add Product Called");
+            inventoryValue()
             break;
 
         case "10":
-            console.log("Add Product Called");
+            sortProduct()
             break;
 
         case "0":
