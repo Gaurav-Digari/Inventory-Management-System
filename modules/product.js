@@ -34,3 +34,23 @@ export function Display()
         console.log(item.id.toString().padEnd(20) ,item.name.padEnd(30) ,item.price.toString().padEnd(20) ,item.quantity);
     })
 }
+
+export function LowStock(){
+    const low=products.filter((product)=>
+    {
+        return product.quantity <=5
+    })
+    if (low.length > 0) {
+        console.log("LOW STOCK PRODUCTS \n");
+        console.log("ID".padEnd(20) ,"Product".padEnd(30) ,"Price".padEnd(20) ,"Stock\n");
+        low.forEach((item)=>
+    {
+        
+        console.log(item.id.toString().padEnd(20) ,item.name.padEnd(30) ,item.price.toString().padEnd(20) ,item.quantity);
+    })
+        
+    }else
+    {
+        console.log("ALL PRODUCT QUANTITY IS ABOVE 5");
+    }
+}
