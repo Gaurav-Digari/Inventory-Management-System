@@ -1,6 +1,6 @@
 import { handleInventory } from "./modules/inventory.js";
 import readline from "node:readline/promises";
-
+import { AddProduct } from "./modules/product.js";
 const stats = await handleInventory();
 console.log("================================");
 console.log("INVENTORY MANAGEMENT");
@@ -31,5 +31,57 @@ console.log("10. Sort Products by Price");
 console.log("0.  Exit Application");
 console.log();
 const choice = await rl.question("Enter your choice: ");
+switch (choice)
+{
+    case "1":
+        await AddProduct(rl)
+        break;
+
+    case "2":
+        console.log("Add Product Called");
+        break;
+
+    case "3":
+        console.log("Add Product Called");
+        break;
+
+    case "4":
+        console.log("Add Product Called");
+        break;
+
+    case "5":
+        console.log("Add Product Called");
+        break;
+
+    case "6":
+        console.log("Add Product Called");
+        break;
+
+    case "7":
+        console.log("Add Product Called");
+        break;
+
+    case "8":
+        console.log("Add Product Called");
+        break;
+
+    case "9":
+        console.log("Add Product Called");
+        break;
+
+    case "10":
+        console.log("Add Product Called");
+        break;
+
+    case "0":
+        console.log("Application Terminated successfully!");
+        rl.close();
+        process.exit(0)
+    default:
+        console.log("Please Enter A Valid Choice");
+
+
+}
+
 }
 
