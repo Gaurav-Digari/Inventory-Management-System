@@ -13,11 +13,11 @@
     "price": 800,
     "quantity": 12
   },
-    {
+  {
     "id": 102,
-    "name": "Mouse",
-    "category": "Electronics",
-    "price": 800,
-    "quantity": 4
+    "name": "Poco C12",
+    "category": "Mobile",
+    "price": 23000,
+    "quantity": 50
   }
 ]
