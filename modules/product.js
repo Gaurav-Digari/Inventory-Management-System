@@ -74,11 +74,33 @@ export function sortProduct() {
     const sort = products.sort((a, b) => {
         return a.price - b.price
     })
-    
+
     console.log("ID".padEnd(20), "Product".padEnd(30), "Price".padEnd(20), "Stock\n");
     sort.forEach((item)=>
     {
         
         console.log(item.id.toString().padEnd(20) ,item.name.padEnd(30) ,item.price.toString().padEnd(20) ,item.quantity);
     })
+}
+
+export async function restock(rl)
+{
+    const id =Number(await rl.question("Enter product ID: "));
+    const stock =Number(await rl.question("Enter restock quantity: "));
+    const product = products.find((product) => product.id === id);
+    
+    if (product)
+        {
+            product.quantity += stock
+        }
+    
+    products.forEach((item)=>
+    {
+        if (item.id===id)
+        {
+            item.quantity=product.quantity
+        }
+    })
+    
+    await fs.writeFile(filePath,JSON.stringify(products,null,2))
 }
