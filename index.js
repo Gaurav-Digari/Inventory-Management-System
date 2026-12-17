@@ -1,17 +1,36 @@
-import { handleInventory } from "./modules/inventory.js";
 import readline from "node:readline/promises";
-import { AddProduct, deleteProduct, Display, inventoryValue, LowStock, restock, SearchProduct, sellProduct, sortProduct, UpdateProduct } from "./modules/product.js";
+import { handleInventory } from "./modules/inventory.js";
+
+import {
+    Display,
+    inventoryValue,
+    LowStock,
+    SearchProduct,
+    sortProduct
+} from "./modules/product.js";
+
+import {
+    AddProduct,
+    deleteProduct,
+    restock,
+    sellProduct,
+    UpdateProduct
+} from "./modules/productOperations.js";
 
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
+
 while (true) {
     console.clear();
+
     const stats = await handleInventory();
+
     console.log("================================");
     console.log("INVENTORY MANAGEMENT");
     console.log("================================");
+
     if (stats) {
         console.log("Total Products".padEnd(25) + stats.len);
         console.log("Available Units".padEnd(25) + stats.stock);
@@ -32,57 +51,60 @@ while (true) {
     console.log("10. Sort Products by Price");
     console.log("0.  Exit Application");
     console.log();
+
     const choice = await rl.question("Enter your choice: ");
+
     console.clear();
+
     switch (choice) {
         case "1":
-            await AddProduct(rl)
+            await AddProduct(rl);
             break;
 
         case "2":
-            Display();
+            await Display();
             break;
 
         case "3":
-            await SearchProduct(rl)
+            await SearchProduct(rl);
             break;
 
         case "4":
-            await UpdateProduct(rl)
+            await UpdateProduct(rl);
             break;
 
         case "5":
-            await deleteProduct(rl)
+            await deleteProduct(rl);
             break;
 
         case "6":
-            await restock(rl)
+            await restock(rl);
             break;
 
         case "7":
-            await sellProduct(rl)
+            await sellProduct(rl);
             break;
 
         case "8":
-            LowStock()
+            await LowStock();
             break;
 
         case "9":
-            inventoryValue()
+            await inventoryValue();
             break;
 
         case "10":
-            sortProduct()
+            await sortProduct();
             break;
 
         case "0":
             console.log("Application Terminated successfully!");
             rl.close();
-            process.exit(0)
+            process.exit(0);
+
         default:
             console.log("Please Enter A Valid Choice");
     }
+
     await rl.question("\nPress Enter to return to main menu...");
-
 }
-
