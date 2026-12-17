@@ -4,20 +4,13 @@
     "name": "Keyboard",
     "category": "Electronics",
     "price": 1500,
-    "quantity": 60
+    "quantity": 30
   },
   {
     "id": 102,
     "name": "Mouse",
     "category": "Electronics",
-    "price": 800,
+    "price": 1000,
     "quantity": 12
-  },
-  {
-    "id": 103,
-    "name": "Poco C12",
-    "category": "Mobile",
-    "price": 23000,
-    "quantity": 50
   }
 ]
